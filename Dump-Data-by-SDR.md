@@ -165,7 +165,7 @@ gcc -g dump.c -lsdr -o dump
 如果成功执行，得到的dump_out.xml内容如下:
 ```
 <?xml version="1.0" encoding="utf8" ?>
-<!-- created by sdr on Dec 29 2018 20:53:07 -->
+<!-- Created by sdr on 2018-12-29 20:53:44  -->
 <!-- @https://github.com/nmsoccer/sdr --> 
 
 <struct name="" type="user_info">
@@ -173,7 +173,7 @@ gcc -g dump.c -lsdr -o dump
     <entry name="name_len" type="char" value="14" />
     <entry name="user_name" type="char[]"  size="14" value="'c''s''_''f''*''*''k''_''s''u''o''m''e''i'" />
     <entry name="age" type="short" value="32" />
-    <entry name="flags" type="unsigned char[]"  size="10" value="'0xb1''0x3''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
+    <entry name="flags" type="unsigned char[]"  size="10" value="'0xB1''0x3''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
     <struct name="skill" type="skill_list">
         <entry name="skill_count" type="char" value="2" />
         <struct name="info_list" type="skill_info">
@@ -215,7 +215,7 @@ gcc -g dump.c -lsdr -o dump
         <entry name="instid" type="long long" value="10003" />
         <entry name="grid" type="char" value="3" />
     </struct>
-    <entry name="desc" type="char[]"  size="32" value="'h''e''l''l''o'' ''w''o''r''l''d''!''0x0''0x0''0xe6''0x97''0xa5''0xe4''0xba''0x86''0xe7''0x8b''0x97''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
+    <entry name="desc" type="char[]"  size="32" value="'h''e''l''l''o'' ''w''o''r''l''d''!''0x0''0x0''0xE6''0x97''0xA5''0xE4''0xBA''0x86''0xE7''0x8B''0x97''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
 </struct>
 
 <version name="dump_max" value="3" />
