@@ -26,7 +26,7 @@ usage:./dump2bin.py -i <input xml file> -o [output bin file] [-v]
 ```
 ### EXAMPLE
 1. 生成dump文件
-我们使用导出数据例子里生成的xml文件,可以参考:  
+我们使用导出数据例子里生成的xml文件,导出数据可以参考:https://github.com/nmsoccer/sdr/wiki/Dump-Data-by-SDR  
 现在假设已经导出了数据，并获得了dump_out.xml 内容如下：  
 ```
 <?xml version="1.0" encoding="utf8" ?>
@@ -107,8 +107,7 @@ Modify: 2019-01-02 17:14:01.836077418 +0800
 Change: 2019-01-02 17:14:01.836077418 +0800
  Birth: -
 ```
-3. 新建一个C文件，用于读取dump_out.xml.dump.bin内容，将其解包，并将解包的结构dump到另外一份新xml文件作为对比.  
-以下内容摘自import.c:  
+3. 新建一个C文件，用于读取dump_out.xml.dump.bin内容，将其解包，并将解包的结构dump到另外一份新xml文件作为对比.以下内容摘自import.c:  
 ```
 #include <stdio.h>
 #include <stdlib.h>
