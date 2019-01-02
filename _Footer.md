@@ -1,1 +1,1 @@
-https://github.com/nmsoccer/sdr
+https://github.com/nmsoccer/sdr/wiki
