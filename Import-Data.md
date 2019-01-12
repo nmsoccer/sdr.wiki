@@ -39,6 +39,7 @@ usage:./dump2bin.py -i <input xml file> -o [output bin file] [-v]
     <entry name="user_name" type="char[]"  size="14" value="'c''s''_''f''*''*''k''_''s''u''o''m''e''i'" />
     <entry name="age" type="short" value="32" />
     <entry name="flags" type="unsigned char[]"  size="10" value="'0xB1''0x3''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
+    <entry name="height" type="float" value="1.730000" />
     <struct name="skill" type="skill_list">
         <entry name="skill_count" type="char" value="2" />
         <struct name="info_list" type="skill_info">
@@ -81,6 +82,8 @@ usage:./dump2bin.py -i <input xml file> -o [output bin file] [-v]
         <entry name="grid" type="char" value="3" />
     </struct>
     <entry name="desc" type="char[]"  size="32" value="'h''e''l''l''o'' ''w''o''r''l''d''!''0x0''0x0''0xE6''0x97''0xA5''0xE4''0xBA''0x86''0xE7''0x8B''0x97''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
+    <entry name="lat" type="double" value="38.657770" />
+    <entry name="lng" type="double" value="104.082960" />
 </struct>
 
 <version name="dump_max" value="3" />
@@ -92,14 +95,14 @@ usage:./dump2bin.py -i <input xml file> -o [output bin file] [-v]
 ./dump2bin.py -i dump_out.xml
 output is set to:dump_out.xml.dump.bin
 [2019-01-02 17:14:01] Ready to parse dump xml to binary file
-pares 'dump_out.xml' to 'dump_out.xml.dump.bin' success! bin_version:3 bin_size:160 
+pares 'dump_out.xml' to 'dump_out.xml.dump.bin' success! bin_version:3 bin_size:180 
 
 ```
 正常执行后将生成对应的bin文件:
 ```
 stat dump_out.xml.dump.bin 
   File: 'dump_out.xml.dump.bin'
-  Size: 168       	Blocks: 8          IO Block: 4096   regular file
+  Size: 188       	Blocks: 8          IO Block: 4096   regular file
 Device: 804h/2052d	Inode: 2173646957  Links: 1
 Access: (0644/-rw-r--r--)  Uid: (30020/ nmsoccer)   Gid: (30020/ nmsoccer)
 Access: 2018-12-31 20:59:53.572654179 +0800
@@ -190,10 +193,13 @@ int main(int argc , char **argv)
 gcc -g import.c -lsdr -o import 生成可执行文件并执行:
 ```
 ./import 
-max node:61, map_count:36 , entry_size:61 entry_count:13
-read ./dump_out.xml.dump.bin success! bytes:168
-sdr_unpack len:579
+max node:61, map_count:39 , entry_size:61 entry_count:13
+read ./dump_out.xml.dump.bin success! bytes:188
+sdr_unpack len:599
 -------------------------------
+sex:1 name:cs_f**k_suomei age:32 money:1289 gold:5000 height:1.730000 , lat:38.657770 , lng:104.082960
+flags:
+'177''3''0''0''0''0''0''0''0''0'
 ...
 sdr_dump_struct ret:0
 ```
@@ -209,6 +215,7 @@ sdr_dump_struct ret:0
     <entry name="user_name" type="char[]"  size="14" value="'c''s''_''f''*''*''k''_''s''u''o''m''e''i'" />
     <entry name="age" type="short" value="32" />
     <entry name="flags" type="unsigned char[]"  size="10" value="'0xB1''0x3''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
+    <entry name="height" type="float" value="1.730000" />
     <struct name="skill" type="skill_list">
         <entry name="skill_count" type="char" value="2" />
         <struct name="info_list" type="skill_info">
@@ -251,6 +258,8 @@ sdr_dump_struct ret:0
         <entry name="grid" type="char" value="3" />
     </struct>
     <entry name="desc" type="char[]"  size="32" value="'h''e''l''l''o'' ''w''o''r''l''d''!''0x0''0x0''0xE6''0x97''0xA5''0xE4''0xBA''0x86''0xE7''0x8B''0x97''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
+    <entry name="lat" type="double" value="38.657770" />
+    <entry name="lng" type="double" value="104.082960" />
 </struct>
 
 <version name="dump_max" value="3" />
