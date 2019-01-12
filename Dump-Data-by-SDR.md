@@ -107,6 +107,7 @@ int main(int argc , char **argv)
       return -1;
     }
     //init
+    /***设置值start*/
     memset(&src_user , 0 , sizeof(src_user));
     memset(&dst_user , 0 , sizeof(dst_user));
     srand(time(NULL));
@@ -139,6 +140,7 @@ int main(int argc , char **argv)
     } 
     strncpy(src_user.desc , "hello world!" , sizeof(src_user.desc));
     strcpy(&src_user.desc[strlen(src_user.desc)+2] , "日了狗");
+    /***设置值end*/
 
     printf("1) orignal==========================\n\n");
     print_user_info(&src_user);
@@ -163,7 +165,7 @@ int main(int argc , char **argv)
 }
 
 ```
-我们在main函数里定义了user_info这个结构，并对里面的成员赋予了乱七八糟的初值。在代码末尾调用了sdr_dump_struct导出结构内容，并将内容打印到dump_out.xml文件里
+我们在main函数里定义了user_info这个结构，并对里面的成员赋予了各种初值。在代码末尾调用了sdr_dump_struct导出结构内容，并将内容打印到dump_out.xml文件里
 
 ### 编译
 gcc -g dump.c -lsdr -o dump
