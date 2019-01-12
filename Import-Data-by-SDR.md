@@ -264,4 +264,4 @@ sdr_dump_struct ret:0
 
 <version name="dump_max" value="3" />
 ```
-说明导入成功。
+导入成功。
