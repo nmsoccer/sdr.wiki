@@ -3,7 +3,7 @@
 导入数据将使用脚本文件将sdr dump出的xml文件转换为对应的二进制文件，然后其他程序可以使用sdr_unpack接口读取文件内容并解包成为内存数据.
 
 ### 工具
-dump2bin.py  
+tools/dump2bin.py  
 该工具将dump生成的xml文件转换成对应的二进制binary文件  
 ```
 /dump2bin.py -h
