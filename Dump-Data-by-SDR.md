@@ -64,11 +64,14 @@ sdr的导出数据接口
     <entry name="user_name" type="char" count="MAX_NAME_LEN" refer="name_len" desc="姓名"/>
     <entry name="age" type="short" desc="年龄" />
     <entry name="flags" type="uchar" count="10" />
+    <entry name="height" type="float" desc="height" />
     <entry name="skill" type="skill_list" desc="技能列表" />
     <entry name="money" type="long long" version="2" desc="金钱" />
     <entry name="gold" type="ulong" version="3" desc="金币" />
     <entry name="item_list" type="item" count="MAX_ITEM_COUNT" />
     <entry name="desc" type="char" count="MAX_NAME_LEN" />
+    <entry name="lat" type="double" desc="latitude" />
+    <entry name="lng" type="double" desc="longtitude" />
 </struct>
 
 ```
@@ -114,6 +117,9 @@ int main(int argc , char **argv)
     src_user.sex = 1;
     src_user.name_len = strlen("cs_f**k_suomei");
     strncpy(src_user.user_name , "cs_f**k_suomei" , sizeof(src_user.user_name));
+    src_user.height = 1.73;
+    src_user.lat = 38.65777;
+    src_user.lng = 104.08296;
 
     src_user.flags[0] = 177;
     src_user.flags[1] = 3;
@@ -146,6 +152,7 @@ int main(int argc , char **argv)
     	return -1;
     }
 
+    ...
     //test dump
     ret = sdr_dump_struct(pres , "user_info" , (char *)&src_user , fp);
     printf("sdr_dump_struct ret:%d\n" , ret);
@@ -174,6 +181,7 @@ gcc -g dump.c -lsdr -o dump
     <entry name="user_name" type="char[]"  size="14" value="'c''s''_''f''*''*''k''_''s''u''o''m''e''i'" />
     <entry name="age" type="short" value="32" />
     <entry name="flags" type="unsigned char[]"  size="10" value="'0xB1''0x3''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
+    <entry name="height" type="float" value="1.730000" />
     <struct name="skill" type="skill_list">
         <entry name="skill_count" type="char" value="2" />
         <struct name="info_list" type="skill_info">
@@ -216,6 +224,8 @@ gcc -g dump.c -lsdr -o dump
         <entry name="grid" type="char" value="3" />
     </struct>
     <entry name="desc" type="char[]"  size="32" value="'h''e''l''l''o'' ''w''o''r''l''d''!''0x0''0x0''0xE6''0x97''0xA5''0xE4''0xBA''0x86''0xE7''0x8B''0x97''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0''0x0'" />
+    <entry name="lat" type="double" value="38.657770" />
+    <entry name="lng" type="double" value="104.082960" />
 </struct>
 
 <version name="dump_max" value="3" />
